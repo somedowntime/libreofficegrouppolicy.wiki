@@ -1,4 +1,4 @@
-LibreOffice 4.2 introduced [https://wiki.documentfoundation.org/ReleaseNotes/4.2#Windows_Registry_changes the ability to control LibreOffice settings via registry keys]. In so doing, it allows group policy to set LibreOffice settings.
+LibreOffice 4.2 introduced [https://wiki.documentfoundation.org/ReleaseNotes/4.2#Windows_Registry_changes the ability to control LibreOffice settings via registry keys]. In so doing, it allows [[Group Policy]] to set LibreOffice settings.
 
 Unfortunately, LibreOffice have not provided much documentation on their main.xcd file, so it's hard to know exactly what registry key you need to create in order to set a particular setting.
 
