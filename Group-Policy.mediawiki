@@ -1,4 +1,4 @@
-Group Policy is a technology that allows organisations to centrally manage and configure all Windows Based computers. Group Policy is applied via Group Policy Objects (GPOs). These are applied directly to an <abbr title="Essentially a Folder">Organisational Unit (OU)</abbr> in '''Active Directory'''. You can further customise how group policy is applied in the gpos filtering (apply to individual users, groups or computers).
+Group Policy is a technology that allows organisations to centrally manage and configure all Windows Based computers. Group Policy is applied via Group Policy Objects (GPOs). These are applied directly to an '''Organisational Unit (OU)''' in '''Active Directory'''. You can further customise how group policy is applied in the gpos filtering (apply to individual users, groups or computers).
 
 GPOs can be edited and assigned either on Domain Controllers or PCs with a Group Policy Editor installed, if you are editing GPOs on the domain.
 
