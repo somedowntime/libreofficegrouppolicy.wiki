@@ -1,25 +1,9 @@
-Group Policy is a technology that allows organisations to centrally manage and configure all Windows Based computers. Group Policy is applied via Group Policy Objects (GPOs). These are applied directly to an <abbr title="Essentially a Folder">Organisational Unit (OU)</abbr> in '''Active Directory'''. You can further customise how group policy is applied in the gpos filtering (apply to individual users, groups or computers).
+LibreOffice 4.2 introduced [https://wiki.documentfoundation.org/ReleaseNotes/4.2#Windows_Registry_changes the ability to control LibreOffice settings via registry keys]. In so doing, it allows group policy to set LibreOffice settings.
 
-GPOs can be edited and assigned either on Domain Controllers or PCs with a Group Policy Editor installed, if you are editing GPOs on the domain.
+Unfortunately, LibreOffice have not provided much documentation on their main.xcd file, so it's hard to know exactly what registry key you need to create in order to set a particular setting.
 
-==Policy Definition Locations==
-===Local Computer===
-If the computer is not on a domain (or it is but you only want to install the gpo locally), to install the gpo, place the admx / adml into:
- C:\Windows\PolicyDefinitions
- C:\Windows\PolicyDefinitions\en-US
+With this admx file, hopefully it will be easy for you to set LibreOffice settings, without trying to figure out where the particular setting is stored in main.xcd.
 
-The local policy should be available immediately to the local machine
+LibreOffice provided the documentation on how to create the registry key that corresponds to the xml [https://wiki.documentfoundation.org/ReleaseNotes/4.2#Windows_Registry_changes here].
 
-Domain Policy (Group Policy created on the Domain level) will always be applied in preference of the local policy.
-
-===Domain Computer===
-All '''Domain Controllers''' are Group Policy Servers. You can connect to any Domain Controller and edit/view Group Policy. 
-
-To install a group policy into a domain, place the admx and adml into 
- \\domain.local\SYSVOL\<domain name>\Policies\PolicyDefinitions
- \\domain.local\SYSVOL\<domain name>\Policies\PolicyDefinitions\en-US
-
-The domain policy may take some time to affect your client computers. The Group Policy client operates on a "pull" model - every so often (a randomized delay of between 60 and 120 minutes, although this offset is configurable via Group Policy) it will collect the list of GPOs appropriate to the machine and logged on user (if any). The Group Policy client will then apply those GPOs which will thereafter affect the behaviour of policy-enabled operating system components.
-
-A Windows Client can be forced to update its group policy with the following command:
- gpupdate /force
+This project provides a stub admx and adml file for LibreOffice 4.2 (hopefully it will work with future releases). Please feel free to contribute!
