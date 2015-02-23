@@ -18,6 +18,8 @@ You will find that many of the settings also have an '''Enforce''' check-box, th
 #Disable changing the setting and grey it out
 #Allow changing of the setting, but it will be reverted when LibreOffice next starts up.
 
+If you choose not to Enforce settings they will act as a default unless the user has specified an alternative value, similar to Group Policy Preferences.
+
 Unfortunately, LibreOffice makes it difficult to know how settings are enforced.
 
 ===Discouraged Scenarios===
