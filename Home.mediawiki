@@ -15,13 +15,12 @@ Unfortunately LibreOffice group policy reads from the '''Computer Configuration'
 
 If you want to pre-fill the User Data section of LibreOffice, using Group Policy is not a good option for user specific details, [http://somedownti.me/w/LibreOffice#LDAP_Setup you should enable the LDAP pre-fill].
 ===Enforceable Settings===
-You will find that many of the settings also have an '''Enforce''' check-box, this settings disable users changing the setting via the settings GUI. Users will find the settings greyed out. Unfortunately, LibreOffice makes it difficult to know what settings allow enforcement. The following is a rough list of settings I have found allow enforcement:
-;LibreOffice
-#User Data
-#General
-#Security
+You will find that many of the settings also have an '''Enforce''' check-box, this can do 1 of 2 things:
+#Disable changing the setting and grey it out
+#Allow changing of the setting, but it will be reverted when LibreOffice next starts up.
 
-If you check Enforce on other settings, you may find that they can still be modified by end users '''however''', when the next launch LibreOffice they will revert back to the settings you specify in the Group Policy.
+Unfortunately, LibreOffice makes it difficult to know how settings are enforced.
+
 ==Contributing==
 Right now this Group Policy is very limited in the settings it configures, if you would like to help out 
 [http://somedownti.me/w/Custom_Group_Policy this page goes over how to edit a custom group policy]
