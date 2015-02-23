@@ -6,14 +6,13 @@ With this admx file, hopefully it will be easy for you to set LibreOffice settin
 
 LibreOffice provided the documentation on how to create the registry key that corresponds to the xml [https://wiki.documentfoundation.org/ReleaseNotes/4.2#Windows_Registry_changes here].
 
-This project provides a stub admx and adml file for LibreOffice 4.2 (hopefully it will work with future releases). Please feel free to contribute!
+This project provides a stub admx and adml file for LibreOffice and has been tested against 4.2, 4.3 and 4.4.
 
 ==Installation and Use==
 Follow the instructions in the [[Group Policy]] page to install the Group Policy is the correct location.
 
 Unfortunately LibreOffice group policy reads from the '''Computer Configuration''' so it is difficult to target specific users. The Group Policy will apply to all users of a computer.
 
-If you want to pre-fill the User Data section of LibreOffice, using Group Policy is not a good option for user specific details, [http://somedownti.me/w/LibreOffice#LDAP_Setup you should enable the LDAP pre-fill].
 ===Enforceable Settings===
 You will find that many of the settings also have an '''Enforce''' check-box, this can do 1 of 2 things:
 #Disable changing the setting and grey it out
@@ -21,6 +20,20 @@ You will find that many of the settings also have an '''Enforce''' check-box, th
 
 Unfortunately, LibreOffice makes it difficult to know how settings are enforced.
 
+===Discouraged Scenarios===
+Sometimes it's better to avoid Group Policy in some scenarios. Some issues can be better tackled at installation time or via other configuration methods.
+
+;User Data
+If you want to pre-fill the User Data section of LibreOffice, using Group Policy is not a good option for user specific details, [http://somedownti.me/w/LibreOffice#LDAP_Setup you should enable the LDAP pre-fill].
+
+;Quickstater
+If you wish to disable the LibreOffice quickstater, that can be done at installation time with the following msi flag:
+ ADDLOCAL=ALL REMOVE=gm_o_Quickstart
+
+;Online Update
+If you wish to disable the Online updater, that can be done at installation time with the following msi flag:
+ ADDLOCAL=ALL REMOVE=gm_o_Onlineupdate
+
 ==Contributing==
 Right now this Group Policy is very limited in the settings it configures, if you would like to help out 
-[http://somedownti.me/w/Custom_Group_Policy this page goes over how to edit a custom group policy]
+[http://somedownti.me/w/Custom_Group_Policy this page goes over how to edit a custom group policy].
