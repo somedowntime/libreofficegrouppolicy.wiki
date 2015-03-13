@@ -26,7 +26,7 @@ Unfortunately, LibreOffice makes it difficult to know how settings are enforced.
 Sometimes it's better to avoid Group Policy in some scenarios. Some issues can be better tackled at installation time or via other configuration methods.
 
 ;User Data
-If you want to pre-fill the User Data section of LibreOffice, using Group Policy is not a good option for user specific details, [[Prefill_User_Details|you should enable the LDAP pre-fill]].
+If you want to pre-fill the User Data section of LibreOffice, using Group Policy is not a good option for user specific details, [[Prefill-User-Details|you should enable the LDAP pre-fill]].
 
 ;Quickstater
 If you wish to disable the LibreOffice quickstater, that can be done at installation time with the following msi flag:
