@@ -15,11 +15,9 @@ So the LDAP connection section of the file should look similar to the following:
   <oor:component-data oor:package="org.openoffice" oor:name="LDAP">
     <node oor:name="UserDirectory">
       <prop oor:name="SearchUser">
-        <!-- CUSTOMIZE, activate unless anonymous access is possible: -->
         <value>domain\user</value>
       </prop>
       <prop oor:name="SearchPassword">
-        <!-- CUSTOMIZE, activate unless anonymous access is possible: -->
         <value>password</value>
       </prop>
       <prop oor:name="UserObjectClass">
