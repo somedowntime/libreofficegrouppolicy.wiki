@@ -1,0 +1,44 @@
+The LibreOffice Group Policy should not be used to pre-fill the '''User Data''' fields in LibreOffice. If LibreOffice is installed on a domain joined computer, you can leverage Active Directory to pre-fill the user fields.
+
+To do this you will need to create a file named '''oo-ad-ldap.xml''' in the following location:
+ C:\Program Files (x86)\LibreOffice x\share\registry\oo-ad-ldap.xcd
+
+There is a sample file already in that folder named '''oo-ad-ldap.xcd.sample''' that you can just copy and edit. In the majority of scenarios, you will need to modify the following:
+#Uncomment the '''SearchUser''' value and enter a domain account that has read access to the AD.
+#Uncomment the '''SearchPassword''' value and enter the password for the domain account
+#'''UserObjectClass''' value should be changed from '''inetorgperson''' to '''user'''
+#'''UserUniqueAttribute''' value should be changed from '''uid''' to '''cn'''
+#Fill in '''Server''', and '''BaseDN''' to match your environment
+
+So the LDAP connection section of the file should look similar to the following:
+<source lang="xml">
+  <oor:component-data oor:package="org.openoffice" oor:name="LDAP">
+    <node oor:name="UserDirectory">
+      <prop oor:name="SearchUser">
+        <!-- CUSTOMIZE, activate unless anonymous access is possible: -->
+        <value>domain\user</value>
+      </prop>
+      <prop oor:name="SearchPassword">
+        <!-- CUSTOMIZE, activate unless anonymous access is possible: -->
+        <value>password</value>
+      </prop>
+      <prop oor:name="UserObjectClass">
+        <value>user</value>
+      </prop>
+      <prop oor:name="UserUniqueAttribute">
+        <value>cn</value>
+      </prop>
+      <node oor:name="ServerDefinition">
+        <prop oor:name="Server">
+          <value>LDAP SERVER</value>
+        </prop>
+        <prop oor:name="Port">
+          <value>389</value>
+        </prop>
+        <prop oor:name="BaseDN">
+          <value>ou=UserOU,dc=domainname,dc=local</value>
+        </prop>
+      </node>
+    </node>
+  </oor:component-data>
+</source>
