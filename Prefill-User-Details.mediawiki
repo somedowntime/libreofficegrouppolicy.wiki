@@ -1,9 +1,11 @@
-The LibreOffice Group Policy should not be used to pre-fill the '''User Data''' fields in LibreOffice. If LibreOffice is installed on a domain joined computer, you can leverage Active Directory to pre-fill the user fields.
+The LibreOffice Group Policy should not be used to pre-fill the '''User Data''' fields in LibreOffice. If LibreOffice is installed on a domain joined computer, you can leverage Active Directory to pre-fill the user fields.  Each time LibreOffice runs, it will contact AD and refresh the '''User Data''' section.
 
 To do this you will need to create a file named '''oo-ad-ldap.xml''' in the following location:
  C:\Program Files (x86)\LibreOffice x\share\registry\oo-ad-ldap.xcd
 
-There is a sample file already in that folder named '''oo-ad-ldap.xcd.sample''' that you can just copy and edit. In the majority of scenarios, you will need to modify the following:
+There is a sample file already in that folder named '''oo-ad-ldap.xcd.sample''' that you can just copy and edit.
+==LDAP Connection==
+In the majority of scenarios, you will need to modify the following:
 #Uncomment the '''SearchUser''' value and enter a domain account that has read access to the AD.
 #Uncomment the '''SearchPassword''' value and enter the password for the domain account
 #'''UserObjectClass''' value should be changed from '''inetorgperson''' to '''user'''
@@ -39,4 +41,16 @@ So the LDAP connection section of the file should look similar to the following:
       </node>
     </node>
   </oor:component-data>
+</source>
+==User Attributes==
+The next section of the file dictates what AD attribute prefills what LibreOffice attribute. Edit them as you need.
+
+If you would like to ''enforce'' the settings so that staff cannot change them, then you will need to add '''oor:finalised=true''' into the prop tag of the attributes you wish to enforce.
+
+For example if you want to restrict users editing their position:
+<source lang="xml">
+<prop oor:name="position" oor:finalized="true">
+   <value oor:external=
+      "com.sun.star.configuration.backend.LdapUserProfileBe position"/>
+</prop>
 </source>
