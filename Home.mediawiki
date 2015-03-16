@@ -22,6 +22,19 @@ If you choose not to Enforce settings they will act as a default unless the user
 
 Unfortunately, LibreOffice makes it difficult to know how settings are enforced.
 
+===Multi-value Settings===
+Some settings such as '''Trusted Path Locations''' may have multiple values, you have to be very careful setting these settings as if you do not enter in the value correctly they will not be correctly applied. The following rules need to be followed:
+#LibreOffice uses spaces to split values
+#Replace the spaces you want to keep with '''%20'''
+#File Paths need to begin with '''file:///'''
+
+For example, say you want to add the following directories as trusted paths:
+#S:\macro documents\safe
+#S:\shared
+
+You will need to enter the value in the group policy as: 
+ file:///S:/Macro%20Documents/safe file:///S:/shared
+
 ===Discouraged Scenarios===
 Sometimes it's better to avoid Group Policy in some scenarios. Some issues can be better tackled at installation time or via other configuration methods.
 
