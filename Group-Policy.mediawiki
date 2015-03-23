@@ -8,16 +8,19 @@ If the computer is not on a domain (or it is but you only want to install the gp
  C:\Windows\PolicyDefinitions
  C:\Windows\PolicyDefinitions\en-US
 
-The local policy should be available immediately to the local machine
+The local policy should be available immediately to the local machine.
 
 Domain Policy (Group Policy created on the Domain level) will always be applied in preference of the local policy.
 
+To edit the Local Group Policy run '''gpedit.msc'''
 ===Domain Computer===
 All '''Domain Controllers''' are Group Policy Servers. You can connect to any Domain Controller and edit/view Group Policy. 
 
 To install a group policy into a domain, place the admx and adml into 
  \\domain.local\SYSVOL\<domain name>\Policies\PolicyDefinitions
  \\domain.local\SYSVOL\<domain name>\Policies\PolicyDefinitions\en-US
+
+To edit the Domain Group Policy run '''gpmc.msc''' on either a Domain Controller or install the appropriate Remote Server Administration Tools on your domain computer.
 
 The domain policy may take some time to affect your client computers. The Group Policy client operates on a "pull" model - every so often (a randomized delay of between 60 and 120 minutes, although this offset is configurable via Group Policy) it will collect the list of GPOs appropriate to the machine and logged on user (if any). The Group Policy client will then apply those GPOs which will thereafter affect the behaviour of policy-enabled operating system components.
 
