@@ -18,7 +18,7 @@ Some policies don't contain an Enforce check box yet, if they don't you have thr
 #If you are unsure of how to do the above, raise an issue and I'll add it to the Policy
 
 ===Some settings apply===
-If only some settings apply (and you have made sure there are no [[#Pre-existing Settings]]). Then there may be an issue with the registry keys the Group Policy sets.
+If only some settings apply (and you have made sure there are no [[Troubleshooting#Pre-existing Settings|Pre-existing Settings]]). Then there may be an issue with the registry keys the Group Policy sets.
 
 LibreOffice will read the policy registry keys up until it meets a key it doesn't understand, at which case it seems to just set all the settings prior to the failed key.
 
