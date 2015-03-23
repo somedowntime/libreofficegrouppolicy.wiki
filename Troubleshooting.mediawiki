@@ -23,5 +23,5 @@ If only some settings apply (and you have made sure there are no [[Troubleshooti
 
 LibreOffice will read the policy registry keys up until it meets a key it doesn't understand, at which case it seems to just set all the settings prior to the failed key.
 
-If you have added some Policy keys yourself for LibreOffice (via GPP for example), you may wish to check that they are correct. If you haven't, then raise an issue.
+If you have added some Policy keys yourself for LibreOffice (via GPP for example), you may wish to check that they are correct. If you haven't set any custom LibreOffice GPP, then raise an issue.
 
