@@ -13,6 +13,7 @@ Follow the instructions in the [[Group Policy]] page to install the Group Policy
 
 Unfortunately LibreOffice group policy reads from the '''Computer Configuration''' so it is difficult to target specific users. The Group Policy will apply to all users of a computer.
 
+If you are having issues, check out the [[Troubleshooting]] page.
 ===Enforceable Settings===
 You will find that many of the settings also have an '''Enforce''' check-box, this can do 1 of 2 things:
 #Disable changing the setting and grey it out
