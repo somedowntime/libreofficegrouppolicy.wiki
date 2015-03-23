@@ -1,4 +1,5 @@
 ==Group Policy Issues==
+Make sure you have followed the steps on the [[Group Policy]] page on where you need to copy the Group Policy files.
 ===Encountered an error while parsing===
 This can be due to a few reasons:
 #The adml file is not in the appropriate language directory ('''en-US''' for example)
