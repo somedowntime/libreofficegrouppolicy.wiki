@@ -16,7 +16,7 @@ Some policies don't contain an Enforce check box yet, if they don't you have thr
 ##Either open regedit or create a Group Policy Preference
 ##You'll need to find the key the policy set (eg HKLM\Software\policies\LibreOffice\org.openoffice.UserProfile\Data\o for Organisation Name)
 ##Create the DWORD Final in this location
-#If you are unsure of how to do the above, raise an issue and I'll add it to the Policy
+#If you are unsure of how to do the above, raise an issue and it'll be added to the Policy
 
 ===Some settings apply===
 If only some settings apply (and you have made sure there are no [[Troubleshooting#Pre-existing Settings|Pre-existing Settings]]). Then there may be an issue with the registry keys the Group Policy sets.
