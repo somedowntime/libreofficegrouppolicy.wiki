@@ -8,6 +8,8 @@ LibreOffice provided the documentation on how to create the registry key that co
 
 This project provides a stub admx and adml file for LibreOffice and has been tested against 4.2, 4.3 and 4.4.
 
+In late April 2015, Collabora released an ADMX for LibreOffice that is available here: https://libreoffice-from-collabora.com/windows-group-policy-admx/. Since then this project has not been maintained. It is recommended that you use the ADMX provided and maintained by Collabora. 
+
 ==Installation and Use==
 Follow the instructions in the [[Group Policy]] page to install the Group Policy is the correct location.
 
